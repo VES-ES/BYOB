@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BYOB.NYC — Bring Your Bottle. Discover Your Spot.</title>
+  <meta name="description" content="NYC’s insider guide to BYOB-friendly restaurants, supper clubs, and pop-ups. Find spots by neighborhood, join the weekly picks newsletter, or list your venue." />
+  <link rel="canonical" href="https://byob.nyc/" />
+  <meta name="robots" content="index,follow" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="BYOB.NYC — Bring Your Bottle. Discover Your Spot." />
+  <meta property="og:description" content="Find NYC’s best BYOB restaurants, supper clubs, and pop-ups. Your wine. Your table. Your vibe." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://byob.nyc/" />
+  <meta property="og:image" content="https://byob.nyc/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BYOB.NYC — Bring Your Bottle. Discover Your Spot." />
+  <meta name="twitter:description" content="Find NYC’s best BYOB restaurants, supper clubs, and pop-ups. Your wine. Your table. Your vibe." />
+  <meta name="twitter:image" content="https://byob.nyc/og-image.jpg" />
+
+  <!-- PWA basics (optional) -->
+  <link rel="icon" href="/favicon.ico" />
+  <meta name="theme-color" content="#0f0f12" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0f0f12;         /* deep charcoal */
+      --card: #15161a;       /* soft black */
+      --text: #e7e7ea;       /* off white */
+      --muted: #b8bbc7;      /* cool gray */
+      --accent: #d9b84f;     /* champagne gold */
+      --accent-2: #8bd3dd;   /* soft teal */
+      --focus: #a7f3d0;      /* mint */
+      --ring: 2px solid rgba(167, 243, 208, 0.6);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(139, 211, 221, 0.12), transparent),
+                  radial-gradient(800px 500px at -10% 10%, rgba(217, 184, 79, 0.12), transparent),
+                  var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(140%) blur(6px);
+      background: linear-gradient(to bottom, rgba(15,15,18,0.75), rgba(15,15,18,0.35));
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; gap: 10px; align-items: center; font-weight: 700; letter-spacing: 0.4px; }
+    .logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: var(--shadow); }
+    .menu { display: flex; gap: 18px; align-items: center; }
+    .menu a { color: var(--muted); font-weight: 500; }
+    .menu a:hover { color: var(--text); }
+    .cta { padding: 10px 14px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b0c0f; border-radius: 999px; font-weight: 700; box-shadow: var(--shadow); border: 0; }
+
+    /* Hero */
+    .hero { padding: 84px 0 56px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--muted); font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; }
+    h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.05; margin: 18px 0 14px; letter-spacing: -0.02em; }
+    .subhead { color: var(--muted); font-size: clamp(16px, 2.6vw, 20px); max-width: 760px; margin: 0 auto 26px; }
+    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)); color: var(--text); font-weight: 600; box-shadow: var(--shadow);
+    }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b0c0f; border: none; }
+
+    /* Section base */
+    section { padding: 64px 0; }
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+    /* Why BYOB */
+    .why { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: stretch; }
+    .why .copy { padding: 28px; }
+    .why h2 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 10px; }
+    .why p { color: var(--muted); margin: 0 0 10px; }
+    .bullets { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+    .bullet { padding: 14px; border-radius: 12px; border: 1px dashed rgba(255,255,255,0.10); text-align: center; color: var(--muted); }
+    .why .visual { padding: 0; overflow: hidden; }
+    .hero-img { width: 100%; height: 100%; min-height: 260px; display: block; object-fit: cover; filter: saturate(1.05) contrast(1.05); }
+
+    /* Neighborhoods */
+    .neighborhoods h2 { text-align: center; margin: 0 0 22px; font-size: clamp(26px, 4vw, 36px); }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+    .tile { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1/1; border: 1px solid rgba(255,255,255,0.06); }
+    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tile .label { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 999px; backdrop-filter: blur(8px); background: rgba(0,0,0,0.45); font-weight: 600; }
+    .tile:hover { transform: translateY(-2px); transition: transform .15s ease; }
+
+    /* Owners */
+    .owners { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: center; }
+    .owners .copy { padding: 28px; }
+    .owners h2 { font-size: clamp(26px, 4vw, 36px); margin-top: 0; }
+    .owners .cta { align-self: start; justify-self: start; }
+
+    /* Newsletter */
+    .signup { text-align: center; padding: 48px 28px; }
+    .signup h3 { font-size: clamp(22px, 3.5vw, 30px); margin: 0 0 12px; }
+    .form { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+    input[type="email"] { padding: 14px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: #0e0f12; color: var(--text); min-width: 260px; }
+    input[type="email"]:focus { outline: none; box-shadow: 0 0 0 4px rgba(167,243,208,0.25); border-color: rgba(167,243,208,0.6); }
+    button[type="submit"] { padding: 14px 18px; border-radius: 12px; border: 0; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b0c0f; }
+
+    /* Footer */
+    footer { padding: 40px 0 60px; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.06); margin-top: 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr auto auto; gap: 18px; align-items: center; }
+    .social a { margin-left: 10px; color: var(--muted); }
+    .social a:hover { color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .why { grid-template-columns: 1fr; }
+      .owners { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .menu { display: none; }
+      .hero { padding-top: 64px; }
+    }
+
+    /* Accessibility helpers */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="BYOB.NYC Home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>BYOB.NYC</span>
+      </a>
+      <nav class="menu" aria-label="Primary">
+        <a href="#why">Why BYOB</a>
+        <a href="#neighborhoods">Neighborhoods</a>
+        <a href="#owners">For Owners</a>
+        <a href="#signup">Newsletter</a>
+      </nav>
+      <a href="#neighborhoods" class="cta">Explore Spots</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="eyebrow">NYC Insider Guide · BYOB</div>
+      <h1 id="hero-title">Bring Your Bottle. Discover Your Spot.</h1>
+      <p class="subhead">Find the best BYOB restaurants, supper clubs, and pop-ups across New York City. <strong>Your wine. Your table. Your vibe.</strong></p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#neighborhoods" aria-label="Explore BYOB Spots">Explore BYOB Spots</a>
+        <a class="btn" href="#signup" aria-label="Join our weekly picks newsletter">Get Weekly Picks</a>
+      </div>
+    </section>
+
+    <!-- Why BYOB -->
+    <section id="why" class="container">
+      <div class="why">
+        <div class="copy card">
+          <h2>Skip the markup. Keep the experience.</h2>
+          <p>BYOB isn’t just about saving money — it’s about choosing what you love and sharing it with people you love. We curate welcoming spots for dates, friends, and celebrations.</p>
+          <div class="bullets">
+            <div class="bullet">🍷 Save on wine markups</div>
+            <div class="bullet">🍽️ Discover hidden gems</div>
+            <div class="bullet">💬 Meet local communities</div>
+          </div>
+        </div>
+        <div class="visual card" aria-hidden="true">
+          <img class="hero-img" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=2000&auto=format&fit=crop" alt="Cozy NYC table setting with a bottle being opened" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Neighborhoods -->
+    <section id="neighborhoods" class="container neighborhoods">
+      <h2>Featured Neighborhoods</h2>
+      <div class="grid" role="list">
+        <a class="tile" role="listitem" href="#" aria-label="East Village BYOB picks">
+          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=1200&auto=format&fit=crop" alt="East Village streets at dusk" />
+          <span class="label">East Village</span>
+        </a>
+        <a class="tile" role="listitem" href="#" aria-label="Williamsburg BYOB picks">
+          <img src="https://images.unsplash.com/photo-1520975922215-230df7a4e2f2?q=80&w=1200&auto=format&fit=crop" alt="Williamsburg skyline" />
+          <span class="label">Williamsburg</span>
+        </a>
+        <a class="tile" role="listitem" href="#" aria-label="Astoria BYOB picks">
+          <img src="https://images.unsplash.com/photo-1590090948476-f12b7b6b4f3e?q=80&w=1200&auto=format&fit=crop" alt="Astoria neighborhood scene" />
+          <span class="label">Astoria</span>
+        </a>
+        <a class="tile" role="listitem" href="#" aria-label="Brooklyn Heights BYOB picks">
+          <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1200&auto=format&fit=crop" alt="Brooklyn Heights promenade" />
+          <span class="label">Brooklyn Heights</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Owners CTA -->
+    <section id="owners" class="container">
+      <div class="owners">
+        <div class="copy card">
+          <h2>List Your BYOB Venue</h2>
+          <p class="muted">Own a BYOB-friendly restaurant or event space? Join NYC’s most vibrant guide and connect with guests who love bringing their own.</p>
+          <ul>
+            <li>Featured placement in neighborhood lists</li>
+            <li>Direct linkouts and reservation options</li>
+            <li>Inclusion in our weekly “Top Picks” newsletter</li>
+          </ul>
+          <a href="mailto:hello@byob.nyc?subject=List%20my%20BYOB%20venue" class="cta" aria-label="Email to list your venue">Apply to Be Featured</a>
+        </div>
+        <div class="card" style="padding: 28px;">
+          <h3 style="margin-top:0">What we look for</h3>
+          <p class="muted">Friendly BYOB policy, great ambience, and reliable service. If you host special nights (tastings, comedy, supper clubs), we’ll spotlight them too.</p>
+          <p class="muted">Not sure if your venue qualifies? Email us and we’ll help you assess fit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="signup" class="container">
+      <div class="signup card">
+        <h3>NYC’s Best BYOB Nights — Delivered Weekly</h3>
+        <p class="muted">No spam. Just insider picks, openings, and secret dinners.</p>
+        <form class="form" method="post" action="#" onsubmit="return handleSignup(event)" aria-label="Newsletter signup form">
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" />
+          <button type="submit" aria-label="Subscribe to newsletter">Subscribe</button>
+        </form>
+        <p id="signup-msg" class="muted" role="status" aria-live="polite" style="margin-top:10px"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>© <span id="year"></span> BYOB.NYC — Made in New York</div>
+      <div class="social" aria-label="Social Links">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="TikTok">TikTok</a>
+      </div>
+      <div><a href="mailto:hello@byob.nyc">Contact</a></div>
+    </div>
+  </footer>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "BYOB.NYC",
+    "url": "https://byob.nyc/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://byob.nyc/search?q={query}",
+      "query-input": "required name=query"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "BYOB.NYC",
+    "url": "https://byob.nyc/",
+    "logo": "https://byob.nyc/og-image.jpg",
+    "sameAs": ["https://www.instagram.com/", "https://www.tiktok.com/"]
+  }
+  </script>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple client-side newsletter handler (placeholder)
+    function handleSignup(e) {
+      e.preventDefault();
+      const el = document.getElementById('email');
+      const out = document.getElementById('signup-msg');
+      if (!el.value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+        out.textContent = 'Please enter a valid email address.';
+        return false;
+      }
+      out.textContent = 'Thanks! You\'re on the list. (Connect this form to your provider later.)';
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
